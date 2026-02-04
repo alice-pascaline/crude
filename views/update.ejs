@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit User</title>
+  <link rel="stylesheet" href=".css">
+</head>
+<body>
+
+  <h2>Edit User</h2>
+
+  <form action="/update/<%= user.id %>" method="POST">
+    
+    <label>Name:</label><br>
+    <input type="text" name="names" value="<%= user.names %>"   required><br><br>
+
+    <label>Password (leave blank to keep current):</label><br>
+    <input type="password" name="password" placeholder="Enter new password"><br><br>
+    
+    <button type="submit">Update User</button>
+  </form>
+
+  <br>
+  <a href="/">Back to list</a>
+
+</body>
+</html>

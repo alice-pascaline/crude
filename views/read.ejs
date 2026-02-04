@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h2>Users</h2>
+
+  <a href="/create">Add User</a>
+
+  <table border="1" cellpadding="10">
+    <tr>
+      <th>Names</th>
+        <th>password</th>
+      <th>Action</th>
+    </tr>
+
+    <% users.forEach(user => { %>
+      <tr>
+        <td><%= user.names %></td>
+          <td><%= user.password %></td>
+        <td>
+          <a href="/edit/<%= user.id %>">update</a> 
+          <a href="/delete/<%= user.id %>"
+             onclick="return confirm('Are you sure you want to delete this user?')">
+            Delete
+          </a>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+
+</body>
+</html>
